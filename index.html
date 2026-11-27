@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Chúc Mừng Tốt Nghiệp — Tân Kỹ Sư Lê Minh Tâm</title>
+    <meta name="description" content="Món quà tốt nghiệp đặc biệt dành tặng Tân Kỹ Sư Lê Minh Tâm — Khoa Công Nghệ Điện Tử.">
+    <meta property="og:title" content="🎓 Chúc Mừng Tốt Nghiệp Tân Kỹ Sư Lê Minh Tâm!">
+    <meta property="og:description" content="Bấm vào để mở thiệp chúc mừng, nhận Bằng Tốt Nghiệp đặc biệt và rút quẻ sự nghiệp 2027!">
+    <meta property="og:image" content="assets/avatar.jpg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Thư viện hiệu ứng pháo hoa & xuất ảnh bằng tốt nghiệp -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <!-- Nền sao & hạt sáng lấp lánh -->
+    <div id="particles-bg" class="particles-bg" aria-hidden="true"></div>
+
+    <!-- Nhạc nền -->
+    <audio id="bg-music" src="assets/music.mp3" loop></audio>
+    <button class="btn-music" id="btn-music" aria-label="Bật/Tắt nhạc" title="Bật/Tắt nhạc">🔇</button>
+
+    <!-- Container cho hiệu ứng mũ cử nhân bay -->
+    <div id="flying-caps-container" class="flying-caps-container" aria-hidden="true"></div>
+
+    <!-- Màn 1: Phong bì Intro -->
+    <section id="screen-intro" class="screen active">
+        <div class="intro-wrapper">
+            <p class="intro-eyebrow">✨ THƯ CHÚC MỪNG ĐẶC BIỆT ✨</p>
+            <div class="envelope" id="envelope" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Mở phong bì chúc mừng">
+                <div class="envelope-back"></div>
+                <div class="letter">
+                    <span class="letter-badge">🎓 CLASS OF 2026</span>
+                    <h2>Gửi Tân Kỹ Sư</h2>
+                    <p>Lê Minh Tâm 💌</p>
+                </div>
+                <div class="envelope-front">
+                    <div class="envelope-left"></div>
+                    <div class="envelope-right"></div>
+                    <div class="envelope-bottom"></div>
+                </div>
+                <div class="flap"></div>
+                <div class="wax-seal">🎓</div>
+            </div>
+            <p class="intro-hint">Chạm vào phong bì để mở quà &amp; bật nhạc</p>
+        </div>
+    </section>
+
+    <!-- Màn 2: Cổng troll nhân phẩm -->
+    <section id="screen-troll" class="screen">
+        <div class="card">
+            <span class="card-tag">CỔNG KIỂM TRA</span>
+            <h2>Xác nhận nhân phẩm 🧐</h2>
+            <p>Chị có chắc chắn mình đã qua hết các môn và không nợ tín chỉ nào không?</p>
+            <div class="btn-group">
+                <button class="btn btn-yes" onclick="nextScreen('screen-diploma')">✅ Có, chắc chắn!</button>
+                <button class="btn btn-no" id="btn-no">Không, vẫn rén...</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Màn 3: Bằng Tốt Nghiệp -->
+    <section id="screen-diploma" class="screen">
+        <div class="diploma">
+            <div class="diploma-capture" id="diploma-capture">
+                <div class="diploma-border">
+                    <span class="corner corner-tl">✦</span>
+                    <span class="corner corner-tr">✦</span>
+                    <span class="corner corner-bl">✦</span>
+                    <span class="corner corner-br">✦</span>
+
+                    <p class="diploma-issuer">CHỨNG NHẬN DANH DỰ</p>
+                    <h1>BẰNG TỐT NGHIỆP</h1>
+                    <h2>ĐẶC BIỆT</h2>
+
+                    <div class="avatar-wrapper">
+                        <img src="assets/mu-cu-nhan.png" alt="Mũ cử nhân" class="diploma-cap" id="diploma-cap">
+                        <img src="assets/avatar.jpg" alt="Tân Kỹ Sư Lê Minh Tâm" class="diploma-avatar">
+                    </div>
+
+                    <p class="diploma-label">Em Ngọt trân trọng cấp cho Tân Kỹ Sư</p>
+                    <h3 class="name">Lê Minh Tâm</h3>
+                    <div class="diploma-divider"><span>★</span></div>
+                    <p class="diploma-title">Danh hiệu: Kỹ sư Khoa Công Nghệ Điện Tử xuất sắc vượt qua mọi Deadline</p>
+
+                    <div class="seal">
+                        <span class="seal-inner">ĐÃ DUYỆT</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-celebrate" id="btn-celebrate">🎓 Tung mũ cử nhân!</button>
+            <button class="btn btn-next" id="btn-gacha-next" onclick="nextScreen('screen-gacha')">✨ Khám phá vận mệnh 2027 ➡️</button>
+            <button class="btn btn-save" id="btn-save-diploma">📸 Lưu Bằng Tốt Nghiệp</button>
+        </div>
+    </section>
+
+    <!-- Màn 4: Máy rút thẻ Gacha -->
+    <section id="screen-gacha" class="screen">
+        <div class="gacha-container">
+            <p class="gacha-eyebrow">🔮 VẬN MỆNH TÂN KỸ SƯ</p>
+            <h2>Máy rút quẻ sự nghiệp 2027</h2>
+            <div class="card-3d">
+                <div class="card-inner" id="gacha-card">
+                    <div class="card-front">
+                        <div class="card-front-frame">
+                            <span class="card-stars">✦ ✦ ✦</span>
+                            <div class="card-orb">🔮</div>
+                            <span class="card-front-label">BẤM RÚT QUẺ</span>
+                        </div>
+                    </div>
+                    <div class="card-back" id="gacha-card-back">
+                        <span class="rarity-badge" id="gacha-rarity">SSR</span>
+                        <div class="gacha-icon" id="gacha-icon">✨</div>
+                        <p id="gacha-result">Đang quay...</p>
+                        <span class="gacha-sub" id="gacha-sub">Vận may 2027</span>
+                    </div>
+                </div>
+            </div>
+            <div class="gacha-actions">
+                <button class="btn btn-draw" id="btn-draw">✨ Rút quẻ ngay!</button>
+                <button class="btn btn-secret" onclick="openSecretLetter()">💌 Mở tâm thư bí mật</button>
+                <button class="btn btn-back" onclick="nextScreen('screen-diploma')">← Xem lại Bằng Tốt Nghiệp</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Màn 5: Tâm thư bí mật -->
+    <section id="screen-letter" class="screen">
+        <div class="secret-letter-card">
+            <div class="secret-letter-header">
+                <span class="secret-letter-icon">💌</span>
+                <p class="secret-letter-eyebrow">TÂM THƯ BÍ MẬT</p>
+                <h2 id="letter-greeting">Gửi chị Lê Minh Tâm,</h2>
+            </div>
+
+            <div class="secret-letter-body" id="letter-body" title="Bấm vào để hiện nhanh toàn bộ thư">
+                <p id="letter-text"></p>
+            </div>
+
+            <div class="secret-letter-footer" id="letter-footer">
+                <p class="letter-sign-note">Chúc mừng Tân Kỹ Sư! 🎓✨</p>
+                <p class="letter-signature" id="letter-signature"></p>
+            </div>
+
+            <div class="secret-letter-actions">
+                <button class="btn btn-back-dark" onclick="nextScreen('screen-gacha')">🔮 Rút quẻ tiếp</button>
+                <button class="btn btn-back-dark" onclick="nextScreen('screen-diploma')">🎓 Xem lại Bằng</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
